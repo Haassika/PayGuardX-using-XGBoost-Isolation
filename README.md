@@ -218,13 +218,3 @@ All state-changing routes (`POST`, `DELETE`) require a valid session (except `/a
 
 ---
 
-## 21. Project Limitations
-- PaySim is a synthetic dataset lacking real-world merchant-payment fraud, GPS telemetry, and long-term multi-month sender histories.
-- Browser `localStorage` device IDs are application-scoped (clearing browser storage generates a new ID; browsers do not expose hardware serials).
-- Browser GPS accuracy depends on OS/Wi-Fi/GPS availability, and reverse geocoding relies on an external service (OpenStreetMap Nominatim) when online, falling back safely to `"GPS Validated (City Unavailable)"` if unreachable.
-- Rate limiting uses an in-process sliding window (suitable for single-instance demo execution; multi-worker deployments would use Redis).
-
-## 22. Future Enhancements
-- Real-time IP ASN/VPN reputation intelligence and WebAuthn/FIDO2 passkey step-up authentication.
-- Graph-based mule-ring detection across shared beneficiary networks.
-- Automated model drift monitoring and feedback loop from `CONFIRMED_FRAUD` alerts.
