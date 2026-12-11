@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block auth_content %}
+<div class="auth-page">
+  <div class="auth-card" style="max-width:520px;">
+    <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.15rem;">
+      <div style="width:44px;height:44px;border-radius:12px;background:var(--brand-100);color:var(--brand-700);display:flex;align-items:center;justify-content:center;font-size:1.35rem;">🛡️</div>
+      <div>
+        <h1 style="margin:0;font-size:1.35rem;color:var(--brand-900);">Create PayGuardX Account</h1>
+        <p style="margin:0;font-size:0.8rem;color:var(--muted);">Initializes your personal behavioural &amp; location baseline</p>
+      </div>
+    </div>
+
+    <div id="authMessage" class="alert-box alert-error hidden"></div>
+
+    <form id="registerForm">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="full_name">Full Name</label>
+          <input type="text" id="full_name" required placeholder="Haasika Gampa" />
+        </div>
+        <div class="form-group">
+          <label for="phone_number">Phone Number</label>
+          <input type="tel" id="phone_number" required placeholder="9876543210" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" required placeholder="haasika@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="upi_id">UPI ID (Simulated)</label>
+          <input type="text" id="upi_id" required placeholder="haasika@payguard" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="home_location">Home City (Simulated Baseline)</label>
+        <select id="home_location">
+          {% for loc in simulated_locations %}
+            <option value="{{ loc }}" {% if loc == 'Karimnagar, Telangana' %}selected{% endif %}>{{ loc }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="password">Password (min 8 chars)</label>
+          <input type="password" id="password" required minlength="8" autocomplete="new-password" />
+        </div>
+        <div class="form-group">
+          <label for="tx_pin">Transaction Security PIN (4–6 digits)</label>
+          <input type="password" id="tx_pin" required pattern="[0-9]{4,6}" maxlength="6" placeholder="e.g. 4829" />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;" id="registerSubmit">Register &amp; Initialize Profile</button>
+    </form>
+
+    <p style="text-align:center;font-size:0.85rem;color:var(--muted);margin-top:1rem;">
+      Already registered? <a href="/login" style="color:var(--brand-700);font-weight:700;">Sign in</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Security Alerts{% endblock %}
+{% block page_heading %}Security Alerts &amp; Incident Triage{% endblock %}
+{% block content %}
+<div class="card">
+  <p class="card-title">Generated Fraud &amp; Anomaly Alerts</p>
+  <div id="alertsMsg" class="alert-box hidden"></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Created</th>
+          <th>Severity</th>
+          <th>Title</th>
+          <th>Details</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="alertsBody">
+        <tr><td colspan="6" style="text-align:center;color:var(--muted);">Loading alerts...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token }}" />
+  <title>{% block title %}PayGuardX{% endblock %} — Intelligent Fraud Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+{% if active_page in ['login', 'register'] %}
+  {% block auth_content %}{% endblock %}
+{% else %}
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-icon">🛡️</div>
+        <div>
+          <p class="brand-title">PayGuardX</p>
+          <p class="brand-sub">AI Fraud Protection</p>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="/dashboard" class="{% if active_page == 'dashboard' %}active{% endif %}">📊 Dashboard</a></li>
+        <li><a href="/send-money" class="{% if active_page == 'send_money' %}active{% endif %}">💸 Send Money</a></li>
+        <li><a href="/transactions" class="{% if active_page == 'transactions' %}active{% endif %}">📜 Transaction History</a></li>
+        <li><a href="/risk-analysis" class="{% if active_page == 'risk_analysis' %}active{% endif %}">🔍 Fraud Risk Analysis</a></li>
+        <li><a href="/beneficiaries" class="{% if active_page == 'beneficiaries' %}active{% endif %}">👥 Beneficiaries</a></li>
+        <li><a href="/behavior-profile" class="{% if active_page == 'behavior_profile' %}active{% endif %}">🧠 Behaviour Profile</a></li>
+        <li><a href="/alerts" class="{% if active_page == 'alerts' %}active{% endif %}">🚨 Security Alerts</a></li>
+        <li><a href="/settings" class="{% if active_page == 'settings' %}active{% endif %}">⚙️ Account Settings</a></li>
+        {% if dev_testing_enabled %}
+          <li><a href="/developer-testing" class="{% if active_page == 'dev_testing' %}active{% endif %}">🧪 Developer Testing</a></li>
+        {% endif %}
+      </ul>
+
+      <div class="sidebar-footer">
+        {% if current_user %}
+          <div style="margin-bottom:0.6rem;">
+            <strong>{{ current_user.full_name }}</strong><br />
+            <span style="opacity:0.8;">{{ current_user.upi_id }}</span>
+          </div>
+        {% endif %}
+        <button id="logoutBtn" class="btn btn-secondary btn-sm" style="width:100%;">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <strong style="font-size:1.05rem;">{% block page_heading %}PayGuardX{% endblock %}</strong>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+          <span class="sim-banner">Academic Payment Simulation · No Real Bank/UPI Transfers</span>
+          {% if current_user %}
+            <span class="badge badge-brand" id="topbarBalance">Balance: ₹{{ "%.2f"|format(current_user.balance) }}</span>
+          {% endif %}
+        </div>
+      </header>
+
+      <main class="content-wrap">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+{% endif %}
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

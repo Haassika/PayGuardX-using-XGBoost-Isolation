@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block auth_content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
+      <div style="width:48px;height:48px;border-radius:14px;background:var(--brand-100);color:var(--brand-700);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🛡️</div>
+      <div>
+        <h1 style="margin:0;font-size:1.45rem;color:var(--brand-900);">PayGuardX</h1>
+        <p style="margin:0;font-size:0.82rem;color:var(--muted);">Intelligent Digital Payment Fraud Detection</p>
+      </div>
+    </div>
+
+    <div id="authMessage" class="alert-box alert-error hidden"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="identifier">Email or Phone Number</label>
+        <input type="text" id="identifier" required placeholder="you@example.com or 9876543210" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="Enter your password" autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;" id="loginSubmit">Sign In Securely</button>
+    </form>
+
+    <p style="text-align:center;font-size:0.85rem;color:var(--muted);margin-top:1.25rem;">
+      New to PayGuardX? <a href="/register" style="color:var(--brand-700);font-weight:700;">Create an account</a>
+    </p>
+    <p style="text-align:center;font-size:0.74rem;color:var(--muted);margin-top:0.5rem;">
+      Academic simulation project — protected by PBKDF2 password hashing, CSRF tokens &amp; rate limiting.
+    </p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

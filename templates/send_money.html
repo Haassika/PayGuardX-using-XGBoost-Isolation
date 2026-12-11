@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Send Money{% endblock %}
+{% block page_heading %}Send Money — Automated Fraud Protection{% endblock %}
+{% block content %}
+<div class="alert-box alert-info mb-3">
+  <strong>Academic Payment Simulation:</strong> No real bank or UPI transfer occurs. Location permission, device identification, timestamp, and account history are collected and verified automatically in the background.
+</div>
+
+<div class="grid-2">
+  <!-- Left: Clean Customer Payment Form -->
+  <div class="card">
+    <p class="card-title">1. Payment Details</p>
+    <div id="sendError" class="alert-box alert-error hidden"></div>
+    <div id="sendSuccess" class="alert-box alert-success hidden"></div>
+
+    <form id="sendMoneyForm">
+      <div class="form-group">
+        <label for="beneficiary_id">Saved Beneficiary (Optional)</label>
+        <select id="beneficiary_id">
+          <option value="">-- Enter One-Time Recipient Below --</option>
+        </select>
+      </div>
+
+      <div class="grid-2" id="customRecipientFields">
+        <div class="form-group">
+          <label for="receiver_name">Recipient Name</label>
+          <input type="text" id="receiver_name" required placeholder="e.g., Keerthi" />
+        </div>
+        <div class="form-group">
+          <label for="receiver_upi">Recipient UPI ID</label>
+          <input type="text" id="receiver_upi" required placeholder="e.g., keerthi@payguard" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="amount">Amount (₹)</label>
+          <input type="number" id="amount" required min="1" step="0.01" placeholder="1000" />
+        </div>
+        <div class="form-group">
+          <label for="tx_type">Transaction Type</label>
+          <select id="tx_type">
+            <option value="TRANSFER">TRANSFER (P2P)</option>
+            <option value="PAYMENT">PAYMENT (Merchant)</option>
+            <option value="CASH_OUT">CASH_OUT</option>
+            <option value="DEBIT">DEBIT</option>
+            <option value="CASH_IN">CASH_IN (Deposit Sim)</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="kpi-sub mb-2" id="telemetryPrepHint">
+        Clicking <strong>Analyze Transaction</strong> will request browser location permission (if not already decided) and retrieve your account history automatically.
+      </p>
+
+      <div style="display:flex;gap:0.75rem;">
+        <button type="submit" class="btn btn-primary" id="analyzeBtn" style="flex:1;">Analyze Transaction</button>
+        <button type="button" class="btn btn-secondary hidden" id="confirmBtn" style="flex:1;">Confirm &amp; Pay (Simulated)</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Right: Live Backend Risk Result -->
+  <div class="card">
+    <p class="card-title">2. Automated Risk Engine Evaluation</p>
+    <div id="analysisPlaceholder" style="text-align:center;padding:3rem 1rem;color:var(--muted);">
+      Enter payment details and click <strong>Analyze Transaction</strong> to run PaySim ML models and automatic contextual checks.
+    </div>
+
+    <div id="analysisPanel" class="hidden">
+      <div class="ctx-pills" id="contextStatusPills"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+        <div>
+          <span class="badge" id="resRiskBadge">LOW RISK</span>
+          <p style="margin:0.35rem 0 0;font-weight:700;" id="resActionText">Action: ALLOW</p>
+        </div>
+        <div style="text-align:right;">
+          <span style="font-size:2rem;font-weight:800;" id="resRiskScore">0</span>
+          <span style="color:var(--muted);">/100</span>
+        </div>
+      </div>
+      <div class="risk-bar-track mb-2"><div class="risk-bar-fill" id="resRiskBar" style="width:0%;"></div></div>
+      <p id="resSummary" style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;"></p>
+
+      <div class="grid-2 mb-2">
+        <div class="card" style="padding:0.85rem;background:var(--brand-50);border-color:var(--brand-200);">
+          <p class="card-title">XGBoost PaySim Signal</p>
+          <p style="font-size:1.25rem;font-weight:800;margin:0;" id="resXgbProb">0%</p>
+          <small id="resXgbNote" style="color:var(--brand-800);"></small>
+        </div>
+        <div class="card" style="padding:0.85rem;background:#f8fafc;">
+          <p class="card-title">Isolation Forest Anomaly</p>
+          <p style="font-size:1.25rem;font-weight:800;margin:0;" id="resIsoScore">0/100</p>
+          <small id="resIsoBand" style="color:var(--muted);"></small>
+        </div>
+      </div>
+
+      <p class="card-title">Component Breakdown</p>
+      <div class="grid-3 mb-2" style="font-size:0.8rem;">
+        <div>ML Pattern: <strong id="cMl">0</strong>/35</div>
+        <div>Behaviour: <strong id="cBeh">0</strong>/20</div>
+        <div>Location/Device: <strong id="cLoc">0</strong>/20</div>
+        <div>Velocity: <strong id="cVel">0</strong>/15</div>
+        <div>Beneficiary: <strong id="cBen">0</strong>/10</div>
+      </div>
+
+      <p class="card-title">Detected Reasons &amp; Explainability</p>
+      <ul id="resFactors" style="padding-left:1.15rem;font-size:0.86rem;margin:0;"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- Verification Modal -->
+<div class="modal-backdrop" id="verifyModal">
+  <div class="modal-card">
+    <h3 style="margin-top:0;">Additional Security Verification Required</h3>
+    <p id="verifyModalDesc" style="font-size:0.88rem;color:var(--muted);"></p>
+    <div id="verifyError" class="alert-box alert-error hidden"></div>
+    <form id="verifyForm">
+      <div class="form-group">
+        <label for="verifyPinInput">Transaction Security PIN (or OTP)</label>
+        <input type="password" id="verifyPinInput" required placeholder="Enter your 4-6 digit Security PIN" />
+      </div>
+      <div class="form-group hidden" id="verifyPwdGroup">
+        <label for="verifyPwdInput">Account Password (Strong Verification)</label>
+        <input type="password" id="verifyPwdInput" placeholder="Re-enter your account password" />
+      </div>
+      <div style="display:flex;gap:0.65rem;justify-content:flex-end;">
+        <button type="button" class="btn btn-danger" id="verifyCancelBtn">Cancel Transaction</button>
+        <button type="submit" class="btn btn-primary" id="verifySubmitBtn">Verify &amp; Complete</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/send_money.js') }}"></script>
+{% endblock %}

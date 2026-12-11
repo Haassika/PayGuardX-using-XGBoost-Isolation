@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Developer Testing{% endblock %}
+{% block page_heading %}Developer Testing Simulator (SIMULATED ONLY){% endblock %}
+{% block content %}
+<div class="alert-box alert-error mb-3">
+  <strong>DEVELOPER-ONLY TESTING SANDBOX:</strong> Restricted to <code>DEVELOPER</code> accounts. Values entered below are explicitly marked <strong>SIMULATED</strong> and are never persisted to customer transaction or location history.
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <p class="card-title">Controlled Simulation Inputs</p>
+    <div id="devError" class="alert-box alert-error hidden"></div>
+    <form id="devSimForm">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="devAmount">Simulated Amount (₹)</label>
+          <input type="number" id="devAmount" required min="1" step="0.01" value="1500" />
+        </div>
+        <div class="form-group">
+          <label for="devTxType">Transaction Type</label>
+          <select id="devTxType">
+            <option value="TRANSFER">TRANSFER</option>
+            <option value="PAYMENT">PAYMENT</option>
+            <option value="CASH_OUT">CASH_OUT</option>
+            <option value="DEBIT">DEBIT</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="devPrevLoc">Previous Simulated City</label>
+          <select id="devPrevLoc">
+            <option value="">-- Use Actual DB History --</option>
+            {% for loc in simulated_locations %}
+              <option value="{{ loc }}">{{ loc }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="devCurLoc">Current Simulated City</label>
+          <select id="devCurLoc">
+            {% for loc in simulated_locations %}
+              <option value="{{ loc }}">{{ loc }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="devTravelHours">Elapsed Travel (Hours)</label>
+          <input type="number" id="devTravelHours" step="0.1" min="0.1" value="4.0" />
+        </div>
+        <div class="form-group">
+          <label for="devHour">Simulated Hour (0-23)</label>
+          <input type="number" id="devHour" min="0" max="23" value="14" />
+        </div>
+        <div class="form-group">
+          <label for="devDeviceType">Simulated Device</label>
+          <select id="devDeviceType">
+            <option value="MOBILE">MOBILE</option>
+            <option value="LAPTOP">LAPTOP</option>
+            <option value="DESKTOP">DESKTOP</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="devDeviceId">Simulated Device ID (16+ chars)</label>
+        <input type="text" id="devDeviceId" value="SIM_TEST_DEVICE_0001" minlength="16" maxlength="64" />
+      </div>
+
+      <div class="form-group" style="display:flex;align-items:center;gap:0.5rem;">
+        <input type="checkbox" id="devVpn" style="width:auto;" />
+        <label for="devVpn" style="margin:0;">Simulate VPN / Approximate IP Geolocation</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;">Run Simulated Risk Analysis</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Simulated Risk Output</p>
+    <pre id="devOutput" style="background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;overflow:auto;max-height:460px;font-size:0.8rem;">Run a simulation to inspect raw Risk Engine output...</pre>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dev_testing.js') }}"></script>
+{% endblock %}

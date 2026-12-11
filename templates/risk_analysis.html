@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Fraud Risk Analysis{% endblock %}
+{% block page_heading %}Explainable Fraud Risk Analysis &amp; Model Metrics{% endblock %}
+{% block content %}
+<div class="card mb-3">
+  <div style="display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap;">
+    <div style="flex:1;min-width:260px;">
+      <label for="txSelect">Select Transaction to Inspect</label>
+      <select id="txSelect"><option value="">Loading transactions...</option></select>
+    </div>
+  </div>
+</div>
+
+<div class="grid-3 mb-3">
+  <div class="card">
+    <p class="card-title">Combined Risk Score</p>
+    <p class="kpi-value" id="raRiskScore">—</p>
+    <span class="badge" id="raRiskBadge">—</span>
+  </div>
+  <div class="card">
+    <p class="card-title">XGBoost PaySim Signal</p>
+    <p class="kpi-value" id="raXgbProb">—</p>
+    <p class="kpi-sub" id="raXgbNote">—</p>
+  </div>
+  <div class="card">
+    <p class="card-title">Isolation Forest Anomaly</p>
+    <p class="kpi-value" id="raIsoScore">—</p>
+    <p class="kpi-sub" id="raIsoBand">—</p>
+  </div>
+</div>
+
+<div class="grid-2 mb-3">
+  <div class="card">
+    <p class="card-title">Risk Signal Contributions</p>
+    <canvas id="raBreakdownChart" height="160"></canvas>
+  </div>
+  <div class="card">
+    <p class="card-title">Decision Explanation &amp; Context</p>
+    <p id="raSummary" style="font-weight:600;"></p>
+    <ul id="raFactors" style="padding-left:1.15rem;font-size:0.88rem;"></ul>
+  </div>
+</div>
+
+<div class="card">
+  <p class="card-title">Offline PaySim Model Benchmark (Held-Out Chronological Test: step &ge; 581)</p>
+  <p class="kpi-sub mb-2">Clearly separated from live application transaction history. Evaluated on 160,723 held-out PaySim records (1,786 frauds).</p>
+  <div class="grid-4" id="modelMetricsGrid"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/risk_analysis.js') }}"></script>
+{% endblock %}

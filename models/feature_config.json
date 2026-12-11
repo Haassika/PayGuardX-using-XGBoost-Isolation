@@ -1,0 +1,46 @@
+{
+  "feature_columns": [
+    "type_PAYMENT",
+    "type_TRANSFER",
+    "type_CASH_OUT",
+    "type_CASH_IN",
+    "type_DEBIT",
+    "log_amount",
+    "log_oldbalance_orig",
+    "amount_to_orig_ratio",
+    "log_expected_newbalance_orig",
+    "is_full_balance_drain",
+    "is_zero_orig_balance",
+    "is_zero_amount",
+    "is_dest_merchant",
+    "log_oldbalance_dest",
+    "is_zero_dest_balance",
+    "sin_hour",
+    "cos_hour",
+    "is_night_hours",
+    "log_dest_prev_tx_count",
+    "amount_vs_dest_avg_ratio"
+  ],
+  "tx_types": [
+    "PAYMENT",
+    "TRANSFER",
+    "CASH_OUT",
+    "CASH_IN",
+    "DEBIT"
+  ],
+  "chronological_split": {
+    "train_step_max": 450,
+    "val_step_range": [
+      451,
+      580
+    ],
+    "test_step_min": 581
+  },
+  "optimal_calibrated_threshold": 0.991812,
+  "anomaly_reference_quantiles": {
+    "p50_genuine": -0.181137,
+    "p95_genuine": -0.061142,
+    "p99_genuine": -0.008152,
+    "p999_genuine": 0.0388
+  }
+}

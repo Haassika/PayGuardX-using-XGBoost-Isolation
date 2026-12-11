@@ -1,0 +1,13 @@
+# PayGuardX Python Dependencies (Python 3.10 - 3.12 on Windows)
+Flask==2.0.1
+Werkzeug==2.0.1
+SQLAlchemy==2.0.48
+PyMySQL==1.1.1
+mysql-connector-python==9.1.0
+cryptography==46.0.5
+python-dotenv==1.2.2
+pandas==2.3.3
+numpy==2.4.2
+scikit-learn==1.8.0
+xgboost==3.2.0
+joblib==1.5.3

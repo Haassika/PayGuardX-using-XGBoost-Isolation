@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Behaviour Profile{% endblock %}
+{% block page_heading %}Personal User Behaviour Profile{% endblock %}
+{% block content %}
+<div class="grid-4 mb-3">
+  <div class="card">
+    <p class="card-title">Completed Tx Count</p>
+    <p class="kpi-value" id="bpCount">0</p>
+    <p class="kpi-sub">Avg/day: <strong id="bpDaily">0</strong></p>
+  </div>
+  <div class="card">
+    <p class="card-title">Average Amount</p>
+    <p class="kpi-value" id="bpAvg">₹0</p>
+    <p class="kpi-sub">Std Dev: <strong id="bpStd">₹0</strong></p>
+  </div>
+  <div class="card">
+    <p class="card-title">Max Usual Amount</p>
+    <p class="kpi-value" id="bpMax">₹0</p>
+    <p class="kpi-sub">Personal normal ceiling</p>
+  </div>
+  <div class="card">
+    <p class="card-title">Suspicious History</p>
+    <p class="kpi-value" id="bpSuspicious">0</p>
+    <p class="kpi-sub">Home: <strong id="bpHome">—</strong></p>
+  </div>
+</div>
+
+<div class="grid-2 mb-3">
+  <div class="card">
+    <p class="card-title">Normal Transaction Hours</p>
+    <canvas id="hoursChart" height="150"></canvas>
+  </div>
+  <div class="card">
+    <p class="card-title">Preferred Transaction Types</p>
+    <canvas id="typesChart" height="150"></canvas>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <p class="card-title">Observed Devices (Simulated Telemetry)</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Label</th><th>Type</th><th>Trusted</th><th>Last Seen</th></tr></thead>
+        <tbody id="bpDevicesBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <p class="card-title">Recent Locations (Simulated Telemetry)</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>City / State</th><th>Country</th><th>Source</th><th>Observed</th></tr></thead>
+        <tbody id="bpLocationsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/behavior.js') }}"></script>
+{% endblock %}

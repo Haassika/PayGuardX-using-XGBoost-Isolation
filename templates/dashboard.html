@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_heading %}Dashboard Overview{% endblock %}
+{% block content %}
+<div class="grid-4 mb-3">
+  <div class="card wallet-card">
+    <p class="card-title">Simulated Balance</p>
+    <p class="kpi-value" id="dashBalance">₹0.00</p>
+    <p class="kpi-sub" id="dashUpi">—</p>
+  </div>
+  <div class="card">
+    <p class="card-title">Total Transactions</p>
+    <p class="kpi-value" id="kpiTotalTx">0</p>
+    <p class="kpi-sub">Volume: <strong id="kpiTotalAmt">₹0</strong></p>
+  </div>
+  <div class="card">
+    <p class="card-title">Genuine vs Suspicious</p>
+    <p class="kpi-value"><span id="kpiGenuine" style="color:var(--safe-text);">0</span> / <span id="kpiSuspicious" style="color:var(--warn-text);">0</span></p>
+    <p class="kpi-sub">Flagged/Fraudulent: <strong id="kpiFraudulent">0</strong></p>
+  </div>
+  <div class="card">
+    <p class="card-title">Detection Rate &amp; Alerts</p>
+    <p class="kpi-value" id="kpiDetectRate">0%</p>
+    <p class="kpi-sub">Open alerts: <strong id="kpiOpenAlerts">0</strong></p>
+  </div>
+</div>
+
+<div class="alert-box alert-info mb-3" id="paysimBanner">
+  <strong>Dataset Separation Notice:</strong> All KPIs and charts above reflect your live MySQL application transactions.
+  Offline PaySim benchmark (<span id="paysimRows">6,362,620</span> rows): Held-out PR-AUC <strong id="paysimPrAuc">—</strong>, F1 <strong id="paysimF1">—</strong>.
+</div>
+
+<div class="grid-2 mb-3">
+  <div class="card">
+    <p class="card-title">Transaction Activity &amp; Risk Trend (Live DB)</p>
+    <canvas id="trendChart" height="150"></canvas>
+  </div>
+  <div class="card">
+    <p class="card-title">Risk Level Distribution (Live DB)</p>
+    <canvas id="riskDistChart" height="150"></canvas>
+  </div>
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+    <p class="card-title" style="margin:0;">Recent Transactions</p>
+    <div style="display:flex;gap:0.5rem;">
+      <a href="/send-money" class="btn btn-primary btn-sm">+ Send Money</a>
+      <a href="/transactions" class="btn btn-secondary btn-sm">View All</a>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Reference</th>
+          <th>Recipient</th>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>Risk Score</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="recentTxBody">
+        <tr><td colspan="7" style="text-align:center;color:var(--muted);">Loading transactions...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

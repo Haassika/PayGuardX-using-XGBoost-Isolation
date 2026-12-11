@@ -1,0 +1,150 @@
+{
+  "trained_at_utc": "2026-12-01T10:57:31Z",
+  "training_duration_seconds": 74.14,
+  "dataset": {
+    "name": "PaySim Synthetic Mobile Money Dataset",
+    "path": "dataset\\paysimdataset.csv",
+    "total_rows": 6362620,
+    "total_fraud": 8213,
+    "total_genuine": 6354407,
+    "train_full_rows": 6014717,
+    "train_full_fraud": 5057,
+    "val_rows": 187180,
+    "val_fraud": 1370,
+    "test_rows": 160723,
+    "test_fraud": 1786,
+    "type_counts": {
+      "PAYMENT": 2151495,
+      "TRANSFER": 532909,
+      "CASH_OUT": 2237500,
+      "CASH_IN": 1399284,
+      "DEBIT": 41432
+    },
+    "type_fraud_counts": {
+      "PAYMENT": 0,
+      "TRANSFER": 4097,
+      "CASH_OUT": 4116,
+      "CASH_IN": 0,
+      "DEBIT": 0
+    },
+    "train_sampled_rows": 605185,
+    "train_sampled_fraud": 5057
+  },
+  "xgboost": {
+    "best_params": {
+      "n_estimators": 300,
+      "max_depth": 7,
+      "learning_rate": 0.05,
+      "min_child_weight": 5,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8
+    },
+    "scale_pos_weight": 118.67,
+    "validation_calibrated": {
+      "threshold": 0.9918,
+      "confusion_matrix": {
+        "tn": 185806,
+        "fp": 4,
+        "fn": 1,
+        "tp": 1369
+      },
+      "precision": 0.9971,
+      "recall": 0.9993,
+      "f1_score": 0.9982,
+      "pr_auc": 0.9999,
+      "roc_auc": 1.0,
+      "false_positive_rate": 2.2e-05,
+      "false_negative_rate": 0.0007
+    },
+    "test_calibrated_optimal_threshold": {
+      "threshold": 0.9918,
+      "confusion_matrix": {
+        "tn": 158925,
+        "fp": 12,
+        "fn": 4,
+        "tp": 1782
+      },
+      "precision": 0.9933,
+      "recall": 0.9978,
+      "f1_score": 0.9955,
+      "pr_auc": 0.9998,
+      "roc_auc": 1.0,
+      "false_positive_rate": 7.6e-05,
+      "false_negative_rate": 0.0022
+    },
+    "test_calibrated_threshold_0_5": {
+      "threshold": 0.5,
+      "confusion_matrix": {
+        "tn": 158922,
+        "fp": 15,
+        "fn": 2,
+        "tp": 1784
+      },
+      "precision": 0.9917,
+      "recall": 0.9989,
+      "f1_score": 0.9953,
+      "pr_auc": 0.9998,
+      "roc_auc": 1.0,
+      "false_positive_rate": 9.4e-05,
+      "false_negative_rate": 0.0011
+    },
+    "test_uncalibrated_optimal_threshold": {
+      "threshold": 0.9858,
+      "confusion_matrix": {
+        "tn": 158925,
+        "fp": 12,
+        "fn": 4,
+        "tp": 1782
+      },
+      "precision": 0.9933,
+      "recall": 0.9978,
+      "f1_score": 0.9955,
+      "pr_auc": 0.9998,
+      "roc_auc": 1.0,
+      "false_positive_rate": 7.6e-05,
+      "false_negative_rate": 0.0022
+    },
+    "feature_importances": {
+      "is_full_balance_drain": 0.6348,
+      "log_expected_newbalance_orig": 0.1799,
+      "amount_to_orig_ratio": 0.067,
+      "type_PAYMENT": 0.0235,
+      "log_oldbalance_orig": 0.0231,
+      "type_CASH_IN": 0.02,
+      "log_amount": 0.0114,
+      "type_TRANSFER": 0.0075,
+      "is_zero_orig_balance": 0.0068,
+      "is_zero_amount": 0.0058,
+      "is_zero_dest_balance": 0.0037,
+      "is_dest_merchant": 0.0034,
+      "type_CASH_OUT": 0.0032,
+      "is_night_hours": 0.0023,
+      "sin_hour": 0.002,
+      "type_DEBIT": 0.0015,
+      "log_oldbalance_dest": 0.0014,
+      "amount_vs_dest_avg_ratio": 0.0011,
+      "log_dest_prev_tx_count": 0.001,
+      "cos_hour": 0.0006
+    }
+  },
+  "isolation_forest": {
+    "fit_samples_genuine": 250000,
+    "threshold_p99_genuine_val": -0.008152,
+    "test_evaluation": {
+      "threshold": -0.0082,
+      "confusion_matrix": {
+        "tn": 157894,
+        "fp": 1043,
+        "fn": 1336,
+        "tp": 450
+      },
+      "precision": 0.3014,
+      "recall": 0.252,
+      "f1_score": 0.2745,
+      "pr_auc": 0.2547,
+      "roc_auc": 0.9111,
+      "false_positive_rate": 0.006562,
+      "false_negative_rate": 0.748
+    }
+  }
+}

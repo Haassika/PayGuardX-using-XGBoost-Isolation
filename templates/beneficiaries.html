@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Beneficiary Management{% endblock %}
+{% block page_heading %}Beneficiary Management{% endblock %}
+{% block content %}
+<div class="grid-2 mb-3">
+  <div class="card">
+    <p class="card-title">Add New Beneficiary</p>
+    <div id="benMsg" class="alert-box hidden"></div>
+    <form id="addBeneficiaryForm">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="benName">Name</label>
+          <input type="text" id="benName" required placeholder="e.g., Keerthi" />
+        </div>
+        <div class="form-group">
+          <label for="benUpi">UPI ID</label>
+          <input type="text" id="benUpi" required placeholder="keerthi@payguard" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="benPhone">Phone (Optional)</label>
+          <input type="tel" id="benPhone" placeholder="9876543210" />
+        </div>
+        <div class="form-group">
+          <label for="benType">Beneficiary Type</label>
+          <select id="benType">
+            <option value="PERSON">PERSON</option>
+            <option value="MERCHANT">MERCHANT</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Save Beneficiary</button>
+    </form>
+  </div>
+  <div class="card">
+    <p class="card-title">Beneficiary Trust Policy</p>
+    <p style="font-size:0.88rem;color:var(--muted);">
+      Newly added beneficiaries begin with status <strong>NEW</strong> and carry mild novelty risk only when combined with other anomalies.
+      After repeated successful transfers, status upgrades to <strong>ESTABLISHED</strong> and <strong>TRUSTED</strong>—yet trusted status never blindly suppresses high-risk device, travel, or velocity alerts.
+    </p>
+  </div>
+</div>
+
+<div class="card">
+  <p class="card-title">Saved Beneficiaries</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>UPI ID</th>
+          <th>Type</th>
+          <th>Trust Status</th>
+          <th>Successful Transfers</th>
+          <th>Total Sent</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="benTableBody">
+        <tr><td colspan="7" style="text-align:center;color:var(--muted);">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/beneficiaries.js') }}"></script>
+{% endblock %}

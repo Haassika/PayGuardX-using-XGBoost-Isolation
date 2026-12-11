@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Transaction History{% endblock %}
+{% block page_heading %}Transaction History{% endblock %}
+{% block content %}
+<div class="card mb-3">
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-end;">
+    <div style="min-width:180px;">
+      <label for="filterStatus">Filter by Status</label>
+      <select id="filterStatus">
+        <option value="">All Statuses</option>
+        <option value="SUCCESS">SUCCESS</option>
+        <option value="PENDING_VERIFICATION">PENDING_VERIFICATION</option>
+        <option value="BLOCKED">BLOCKED</option>
+        <option value="FAILED">FAILED</option>
+      </select>
+    </div>
+    <div style="min-width:180px;">
+      <label for="filterRisk">Filter by Risk Level</label>
+      <select id="filterRisk">
+        <option value="">All Risk Levels</option>
+        <option value="LOW RISK">LOW RISK</option>
+        <option value="MEDIUM RISK">MEDIUM RISK</option>
+        <option value="HIGH RISK">HIGH RISK</option>
+        <option value="VERY HIGH RISK">VERY HIGH RISK</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" id="applyFiltersBtn">Apply Filters</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Reference</th>
+          <th>Recipient</th>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>XGB / Iso</th>
+          <th>Risk Score</th>
+          <th>Status</th>
+          <th>Inspect</th>
+        </tr>
+      </thead>
+      <tbody id="txHistoryBody">
+        <tr><td colspan="9" style="text-align:center;color:var(--muted);">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/transactions.js') }}"></script>
+{% endblock %}

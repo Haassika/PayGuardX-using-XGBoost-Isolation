@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Account Settings{% endblock %}
+{% block page_heading %}Account &amp; Security Settings{% endblock %}
+{% block content %}
+<div class="alert-box alert-info mb-3">
+  <strong>Security Policy:</strong> Real-time ML and contextual fraud protection is always enforced on the backend and cannot be disabled from the UI.
+</div>
+<div id="settingsMsg" class="alert-box hidden"></div>
+
+<div class="grid-2 mb-3">
+  <div class="card">
+    <p class="card-title">Profile &amp; Home Location</p>
+    <form id="profileForm">
+      <div class="form-group">
+        <label for="setFullName">Full Name</label>
+        <input type="text" id="setFullName" required />
+      </div>
+      <div class="form-group">
+        <label for="setHomeLocation">Home City (Simulated Baseline)</label>
+        <select id="setHomeLocation"></select>
+      </div>
+      <button type="submit" class="btn btn-primary">Save Profile</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Update Transaction Security PIN</p>
+    <form id="pinForm">
+      <div class="form-group">
+        <label for="pinCurrentPwd">Current Password</label>
+        <input type="password" id="pinCurrentPwd" required />
+      </div>
+      <div class="form-group">
+        <label for="newTxPin">New 4–6 Digit Security PIN</label>
+        <input type="password" id="newTxPin" required pattern="[0-9]{4,6}" maxlength="6" />
+      </div>
+      <button type="submit" class="btn btn-primary">Update Security PIN</button>
+    </form>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <p class="card-title">Change Account Password</p>
+    <form id="pwdForm">
+      <div class="form-group">
+        <label for="curPwd">Current Password</label>
+        <input type="password" id="curPwd" required />
+      </div>
+      <div class="form-group">
+        <label for="newPwd">New Password (min 8 chars)</label>
+        <input type="password" id="newPwd" required minlength="8" />
+      </div>
+      <button type="submit" class="btn btn-primary">Change Password</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Registered Devices</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Device</th><th>Type</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="settingsDevicesBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}
