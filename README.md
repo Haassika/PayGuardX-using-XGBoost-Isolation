@@ -1,7 +1,7 @@
 # PayGuardX — Intelligent Digital Payment Fraud Detection System
 
 ## 1. Project Introduction
-**PayGuardX** is an academic final-year Computer Science & Engineering (CSE) full-stack digital payment fraud detection and risk-scoring application. It combines PaySim-trained Machine Learning models (**XGBoost Classifier** and **Isolation Forest**) with real-time, per-user contextual analyzers (**Behaviour**, **Location & Device**, **Beneficiary**, and **Transaction Velocity**) backed by a **MySQL** database and a **Flask + HTML5/CSS3/Vanilla JavaScript + Chart.js** web interface.
+**PayGuardX** is full-stack digital payment fraud detection and risk-scoring application. It combines PaySim-trained Machine Learning models (**XGBoost Classifier** and **Isolation Forest**) with real-time, per-user contextual analyzers (**Behaviour**, **Location & Device**, **Beneficiary**, and **Transaction Velocity**) backed by a **MySQL** database and a **Flask + HTML5/CSS3/Vanilla JavaScript + Chart.js** web interface.
 
 > **Academic Simulation Disclaimer:** PayGuardX is an educational payment simulation system. It does **not** connect to real banking rails, UPI gateways, or NPCI networks, and no real money transfers occur.
 
